@@ -1,0 +1,4 @@
+- **What broke:** `normalize_city` missed uppercase/mixed-case keys in `CITY_ALIASES`; `min_years` returned `nums[-1]` (the max) instead of the minimum; `dedupe` used raw case-sensitive strings for company, title, and city.
+- **What changed:** Lowercased the alias lookup in `normalize_city`, used `min(...)` in `min_years`, and normalized case/city aliases in `dedupe`.
+- **Backend track:** Added `search(jobs, city=None, role_contains=None, fresher_only=True)` in `jobfeed/feed.py` (returning results sorted newest first by `posted_on`) and exposed `GET /jobs?city=...&q=...` via FastAPI in `app.py`.
+- **Thrown away:** Nothing removed; left `tests/test_feed.py` untouched.
